@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Minecraft Plugin Checker — 実行スクリプト。
+
+使い方:
+    ./mcchecker [パス] [オプション]
+    ./mcchecker --list-rules
+    ./mcchecker . --md report.md
+
+このスクリプトはリポジリのどこから呼ばれても checker パッケージを解決できるよう、
+スクリプト自身の場所を sys.path に追加する。
+"""
+
+import sys
+from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from checker.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())
